@@ -16,3 +16,8 @@ def order_total(order: Order, discount: Discount | None = None) -> int:
 def with_tax(cents: int) -> int:
     """Add tax to an amount in cents."""
     return cents * (100 + TAX_PERCENT) // 100
+
+
+def format_price(cents: int) -> str:
+    """Format a non-negative amount in cents with two decimal places."""
+    return f"{cents // 100}.{cents % 100:02d}"
